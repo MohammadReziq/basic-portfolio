@@ -2,43 +2,71 @@ import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
+// استيراد الصور
+import temp1 from "../images-project/temp1.png";
+import temp2 from "../images-project/temp2.png";
+import todo from "../images-project/todo.png";
+import prayer from "../images-project/prayer.png";
+import marketplace from "../images-project/marketplace.png";
+import weather from "../images-project/weather.png";
+import ju from "../images-project/ju.png";
+
 const projects = [
   {
     id: 1,
     name: "Sprinkles",
-    href: "#",
-    imageSrc:
-      "https://fastly.picsum.photos/id/23/3887/4899.jpg?hmac=2fo1Y0AgEkeL2juaEBqKPbnEKm_5Mp0M2nuaVERE6eE",
-    used: "ReactJS, TailwindCSS",
-    description: "A restaurant website.",
+    href: "https://template-2-mohammad-reziq.netlify.app",
+    imageSrc: temp1,
+    used: "HTML , CSS",
+    description: "A Basic website template.",
   },
   {
     id: 2,
     name: "Paper Bag",
-    href: "#",
-    imageSrc:
-      "https://fastly.picsum.photos/id/3/5000/3333.jpg?hmac=GDjZ2uNWE3V59PkdDaOzTOuV3tPWWxJSf4fNcxu4S2g",
-    used: "ReactJS, TailwindCSS",
-    description: "An online shopping website.",
+    href: "https://template-one-mohammad-reziq.netlify.app",
+    imageSrc: temp2,
+    used: "HTML , CSS",
+    description: "Another Basic website template.",
   },
   {
     id: 3,
     name: "My Blogs",
-    href: "#",
-    imageSrc:
-      "https://fastly.picsum.photos/id/447/1280/853.jpg?hmac=4DUUCOsHRIoYbNrPRYEUHOW7wCjM7TROrTrYFivtdPw",
-
+    href: "https://prayer-times-moereziq.netlify.app/",
+    imageSrc: prayer,
     used: "ReactJS, TailwindCSS",
-    description: "A personal blogging website.",
+    description: "A Prayer Times website.",
   },
   {
     id: 4,
-    name: "Canopy",
-    href: "#",
-    imageSrc:
-      "https://fastly.picsum.photos/id/366/4000/3000.jpg?hmac=zphhHOH9ofToN2jNHd8z-nc98NrBd8y2okWXEXetLDg",
+    name: "JU Helper",
+    href: "https://mohammad-reziq-ju-helper.netlify.app",
+    imageSrc: ju,
     used: "ReactJS, TailwindCSS",
-    description: "An online educational website.",
+    description: "JU Helper website.",
+  },
+  {
+    id: 5,
+    name: "Weather App",
+    href: "https://mohammad-reziq-jo-weather-app.netlify.app",
+    imageSrc: weather,
+    used: "ReactJS, TailwindCSS",
+    description: "Weather App website.",
+  },
+  {
+    id: 6,
+    name: "To-do List",
+    href: "https://mohammadreziq.netlify.app",
+    imageSrc: todo,
+    used: "ReactJS",
+    description: "To-do list app",
+  },
+  {
+    id: 7,
+    name: "Marketplace",
+    href: "https://mareketplace.vercel.app/",
+    imageSrc: marketplace,
+    used: "ReactJS",
+    description: "Marketplace app",
   },
 ];
 
@@ -46,6 +74,7 @@ export default function Projects() {
   useEffect(() => {
     AOS.init({ duration: 2000 });
   }, []);
+
   return (
     <div id="projects">
       <div className="mx-auto max-w-2xl px-6 py-24 sm:px-6 sm:py-32 lg:max-w-7xl lg:px-8">
@@ -60,7 +89,7 @@ export default function Projects() {
               className="group relative ring-2 ring-base-300 bg-base-200 rounded-2xl shadow-xl"
               data-aos="flip-left"
             >
-              <div className="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-md lg:aspect-none group-hover:brightness-75 duration-300 delay-100 lg:h-80 rounded-t-2xl ">
+              <div className="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-md lg:aspect-none group-hover:brightness-75 duration-300 delay-100 lg:h-80 rounded-t-2xl">
                 <img
                   src={project.imageSrc}
                   alt={project.name}
@@ -70,7 +99,11 @@ export default function Projects() {
               <div className="mt-4 flex justify-between p-4">
                 <div className="p-4">
                   <h3 className="text-lg font-bold">
-                    <a href={project.href}>
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       <span aria-hidden="true" className="absolute inset-0" />
                       {project.name}
                     </a>

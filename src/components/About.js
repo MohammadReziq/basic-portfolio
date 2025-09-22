@@ -11,17 +11,17 @@ import "aos/dist/aos.css";
 const features = [
   {
     name: "Age:",
-    description: "18 years old",
+    description: "23 years old",
     icon: CalendarIcon,
   },
   {
     name: "Email:",
-    description: "name@example.com",
+    description: "moe.reziq.dev@gmail.com",
     icon: AtSymbolIcon,
   },
   {
     name: "Location:",
-    description: "India, Earth",
+    description: "jordan, Amman",
     icon: MapPinIcon,
   },
 ];
@@ -44,23 +44,22 @@ export default function About() {
                 About Me
               </p>
               <p className="mt-6 text-lg leading-8" data-aos="fade-right">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras
-                suscipit lobortis nisi, consequat semper lacus tempor sit amet.
-                Sed elit orci, pretium sed velit sit amet, venenatis pretium
-                magna. Nam pharetra dictum urna, non vestibulum mauris vulputate
-                ut. Sed eros nisi, dapibus vitae consequat non, mollis et
-                tortor. Maecenas bibendum nunc eu cursus maximus. Fusce
-                ultricies ornare neque, vel varius libero euismod eget. Nulla
-                sodales blandit lacus, id maximus quam interdum in. Morbi eu
-                velit ut mi semper sollicitudin finibus aliquam nisi.
-                Pellentesque habitant morbi tristique senectus et netus et
-                malesuada fames ac turpis egestas. Ut accumsan faucibus urna vel
-                placerat. Donec euismod dui enim, tincidunt suscipit mauris
-                lacinia vel. Fusce eget risus eget leo euismod porta. Aliquam
-                dapibus sapien vitae eros pulvinar, in auctor ligula porta. Nam
-                ac porttitor risus, nec blandit nulla. Nam erat erat, venenatis
-                quis scelerisque nec, rhoncus id mi. Suspendisse molestie nibh
-                purus, quis semper tellus pulvinar eget.
+                Hello! I’m <span className="font-bold">Moe Raeed Reziq</span>, a
+                passionate Front-End Developer from Amman, Jordan. I love coding
+                and building{" "}
+                <span className="text-blue-600">
+                  optimized, high-performance projects
+                </span>{" "}
+                using
+                <span className="font-semibold">React.js</span>, Tailwind CSS,
+                and modern web technologies. I enjoy creating user-friendly
+                interfaces and continuously improving my skills to deliver
+                <span className="italic">
+                  efficient and interactive web experiences
+                </span>
+                . I completed my Computer Science studies at the University of
+                Jordan in July 2025 and decided to focus fully on web
+                development.
               </p>
             </div>
           </div>
@@ -89,13 +88,14 @@ export default function About() {
                   Experience
                 </h2>
                 <p className="mt-3 list-item list-inside">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  Front-End Developer (Intern)
                 </p>
                 <p className="mt-3 list-item list-inside">
-                  Vestibulum vitae augue sit amet ex laoreet euismod sed eu dui.
+                  Soft Skills Training Program
                 </p>
                 <p className="mt-3 list-item list-inside">
-                  Fusce et leo nec elit mollis sollicitudin.
+                  Professional Readiness Training – Norwegian Company |
+                  Duration: 1 month
                 </p>
               </div>
               <div
@@ -106,17 +106,25 @@ export default function About() {
                   className="h-5 w-5 mx-auto"
                   aria-hidden="true"
                 />
-                <h2 className=" text-2xl text-center font-bold tracking-tigh">
+                <h2 className="text-2xl text-center font-bold tracking-tight">
                   Education
                 </h2>
                 <p className="mt-3 list-item list-inside">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  <span className="font-semibold">
+                    Bachelor's Degree in Computer Science
+                  </span>{" "}
+                  at the University of Jordan (10/2021 – 07/2025). Completed
+                  studies focusing on programming, algorithms, and software
+                  development principles.
                 </p>
                 <p className="mt-3 list-item list-inside">
-                  Vestibulum vitae augue sit amet ex laoreet euismod sed eu dui.
+                  Developed a solid foundation in computer science concepts,
+                  software design, and problem-solving.
                 </p>
                 <p className="mt-3 list-item list-inside">
-                  Fusce et leo nec elit mollis sollicitudin.
+                  Decided to focus fully on web development after graduation,
+                  building expertise in React.js, Tailwind CSS, and modern
+                  front-end technologies.
                 </p>
               </div>
             </div>

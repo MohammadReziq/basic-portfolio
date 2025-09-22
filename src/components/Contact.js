@@ -1,8 +1,47 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-
+import emailjs from "@emailjs/browser";
 export default function Contact() {
+  const [sucessMessage, setSucessMessage] = useState(false);
+  const [info, setInfo] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    message: "",
+  });
+  const form = useRef();
+
+  const sendEmail = (e) => {
+    e.preventDefault();
+
+    emailjs
+      .sendForm("service_kqu1mzh", "template_l9b1op7", form.current, {
+        publicKey: "2i0Fq19vHnZBCJ9Ia",
+      })
+      .then(
+        () => {
+          setInfo({
+            firstName: "",
+            lastName: "",
+            email: "",
+            message: "",
+          });
+          setSucessMessage(true);
+        },
+        (error) => {
+          console.log("FAILED...", error.text);
+        }
+      );
+  };
+  useEffect(() => {
+    if (sucessMessage) {
+      const timer = setTimeout(() => {
+        setSucessMessage(false);
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [sucessMessage]);
   useEffect(() => {
     AOS.init({ duration: 1000 });
   }, []);
@@ -16,6 +55,8 @@ export default function Contact() {
           </p>
         </div>
         <form
+          ref={form}
+          onSubmit={sendEmail}
           action=""
           method="POST"
           className="mx-auto mt-16 max-w-xl sm:mt-20"
@@ -31,6 +72,10 @@ export default function Contact() {
               </label>
               <div className="mt-2.5">
                 <input
+                  onChange={(e) =>
+                    setInfo({ ...info, firstName: e.target.value })
+                  }
+                  value={info.firstName}
                   type="text"
                   required
                   name="first-name"
@@ -49,6 +94,10 @@ export default function Contact() {
               </label>
               <div className="mt-2.5">
                 <input
+                  onChange={(e) =>
+                    setInfo({ ...info, lastName: e.target.value })
+                  }
+                  value={info.lastName}
                   type="text"
                   required
                   name="last-name"
@@ -67,6 +116,8 @@ export default function Contact() {
               </label>
               <div className="mt-2.5">
                 <input
+                  onChange={(e) => setInfo({ ...info, email: e.target.value })}
+                  value={info.email}
                   type="email"
                   required
                   name="email"
@@ -85,6 +136,10 @@ export default function Contact() {
               </label>
               <div className="mt-2.5">
                 <textarea
+                  onChange={(e) =>
+                    setInfo({ ...info, message: e.target.value })
+                  }
+                  value={info.message}
                   name="message"
                   required
                   id="message"
@@ -99,6 +154,9 @@ export default function Contact() {
             <button type="submit" className="btn btn-outline text-sm w-full">
               Send it
             </button>
+            {sucessMessage && (
+              <p className="mt-3 text-green-500">Message sent successfully!</p>
+            )}
           </div>
         </form>
       </div>

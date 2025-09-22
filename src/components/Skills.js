@@ -36,11 +36,7 @@ const backend = [
     value: 30,
     icon: CheckCircleIcon,
   },
-  {
-    name: "Python",
-    value: 75,
-    icon: CheckCircleIcon,
-  },
+
   {
     name: "MySQL",
     value: 50,
@@ -52,12 +48,7 @@ const backend = [
     icon: CheckCircleIcon,
   },
   {
-    name: "MongoDB",
-    value: 40,
-    icon: CheckCircleIcon,
-  },
-  {
-    name: "GraphQL",
+    name: "PHP",
     value: 30,
     icon: CheckCircleIcon,
   },
